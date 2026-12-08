@@ -39,23 +39,36 @@ _I inspected the logs and confirmed that the main page was working correctly. No
 
 Commands used:
 
-____________________
+docker build -t devops-node-app:v1 .
+docker images
+docker image history devops-node-app:v1
+docker run -d --name node-app -p 8080:3000 devops-node-app:v1
+docker ps
+docker logs node-app
+docker stop node-app
+docker build -t devops-node-app:v2 .
+docker run -d --name node-app-v2 -p 8080:3000 devops-node-app:v2
+docker logs node-app-v2____________________
 
 What happened:
 
-____________________
+I created a Dockerfile for the Node.js application, built the first image and successfully ran it. After modifying message.txt, I built a second image and created a new container. The updated message appeared in the browser.____________________
 
 What I learned:
 
-____________________
+- How to write a Dockerfile and build a Docker image.
+- The difference between RUN and CMD.
+- How Docker image layers and build cache work.
+- How to use image tags to manage application versions.
+- Changing a source file on the host does not automatically update an existing image or container.____________________
 
 Problem I faced:
 
-____________________
+I initially used incorrect Dockerfile instructions and reversed the host and container ports in the Docker run command.____________________
 
 How I fixed it:
 
-____________________
+I corrected the Dockerfile syntax, installed the dependencies using npm ci, and used the correct port mapping, 8080:3000. I rebuilt the image and created a new container to apply the updated message.____________________
 
 ## Mission 3 - Broken Port
 

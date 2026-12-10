@@ -98,15 +98,6 @@ Port mapping follows the HOST_PORT:CONTAINER_PORT format.
 
 Changing port mapping requires recreating the container, not rebuilding the image.____________________
 
-Problem I faced:
-
-_A running container does not necessarily mean the application is accessible.
-
-Docker logs help identify the application’s listening port.
-
-Port mapping follows the HOST_PORT:CONTAINER_PORT format.
-
-Changing port mapping requires recreating the container, not rebuilding the image.
 
 Problem I faced:
 
@@ -120,23 +111,37 @@ I stopped and removed the broken container, then created a new container with th
 
 Commands used:
 
-____________________
+docker run -d --name env-app -p 8082:3000 -e APP_MESSAGE="Hello from the Docker assignment" devops-node-app:v1
+
+docker stop env-app
+
+docker rm env-app
+
+docker run -d -e APP_MESSAGE="Hello from Ahmad" --name env-app -p 8082:3000 devops-node-app:v1
+
+docker exec env-app printenv APP_MESSAGE____________________
 
 What happened:
 
-____________________
+I ran the same Docker image with different environment variable values without rebuilding it.____________________
 
 What I learned:
 
-____________________
+
+
+_Environment variables allow me to configure an application at runtime. Different containers can use the same image with different configurations.___________________
 
 Problem I faced:
 
-____________________
+_I initially forgot to include the -e option and tried to check the environment variable outside the container.___________________
 
 How I fixed it:
 
-____________________
+I initially forgot to include the -e option and tried to check the environment variable outside the container.
+
+How I fixed it:
+
+I recreated the container using the -e option and verified the environment variable inside the container using docker exec and printenv.____________________
 
 ## Mission 5 - Docker Hub
 

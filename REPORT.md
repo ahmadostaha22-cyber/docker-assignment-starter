@@ -74,23 +74,47 @@ I corrected the Dockerfile syntax, installed the dependencies using npm ci, and 
 
 Commands used:
 
-____________________
+docker ps
+
+docker logs broken-app
+
+docker stop broken-app
+
+docker rm broken-app
+
+docker run -d --name broken-app -p 8080:3000 devops-node-app:v2____________________
 
 What happened:
 
-____________________
+The container was running, but the website was inaccessible because of incorrect port mapping.____________________
 
 What I learned:
 
-____________________
+A running container does not necessarily mean the application is accessible.
+
+Docker logs help identify the application’s listening port.
+
+Port mapping follows the HOST_PORT:CONTAINER_PORT format.
+
+Changing port mapping requires recreating the container, not rebuilding the image.____________________
 
 Problem I faced:
 
-____________________
+_A running container does not necessarily mean the application is accessible.
+
+Docker logs help identify the application’s listening port.
+
+Port mapping follows the HOST_PORT:CONTAINER_PORT format.
+
+Changing port mapping requires recreating the container, not rebuilding the image.
+
+Problem I faced:
+
+Docker was forwarding traffic to port 5000 inside the container, while the Node.js application was listening on port 3000.___________________
 
 How I fixed it:
 
-____________________
+I stopped and removed the broken container, then created a new container with the correct port mapping, 8080:3000. The application became accessible through localhost:8080.____________________
 
 ## Mission 4 - Environment Variables
 

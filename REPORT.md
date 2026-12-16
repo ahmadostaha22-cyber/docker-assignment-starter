@@ -145,25 +145,30 @@ I recreated the container using the -e option and verified the environment varia
 
 ## Mission 5 - Docker Hub
 
-Commands used:
+**Commands used:**
 
-____________________
+- `docker login`
+- `docker tag devops-node-app:v1 ahmadostah/devops-node-app:v1`
+- `docker images`
+- `docker push ahmadostah/devops-node-app:v1`
 
-What happened:
+**What happened:**
 
-____________________
+I created a private Docker Hub repository, tagged my local image, and successfully pushed it to the registry.
 
-What I learned:
+**What I learned:**
 
-____________________
+- The difference between a registry, repository, and tag.
+- How to publish a Docker image to Docker Hub.
+- Tagging an image creates another reference without duplicating its layers.
 
-Problem I faced:
+**Problem I faced:**
 
-____________________
+The push failed because I entered an incorrect Docker Hub username.
 
-How I fixed it:
+**How I fixed it:**
 
-____________________
+I corrected the image tag with the proper username and successfully pushed the image.
 
 ## Mission 6 - Remote Deployment
 

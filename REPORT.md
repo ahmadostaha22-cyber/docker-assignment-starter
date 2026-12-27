@@ -163,7 +163,6 @@ I created a private Docker Hub repository, tagged my local image, and successful
 - Tagging an image creates another reference without duplicating its layers.
 
 **Problem I faced:**
-
 The push failed because I entered an incorrect Docker Hub username.
 
 **How I fixed it:**
@@ -172,25 +171,37 @@ I corrected the image tag with the proper username and successfully pushed the i
 
 ## Mission 6 - Remote Deployment
 
-Commands used:
+### Commands used:
 
-____________________
+```bash
+ssh a7mad@192.168.122.120
+sudo apt update
+sudo apt install docker.io
+sudo docker run --rm hello-world
+sudo docker login
+sudo docker pull ahmadostah/devops-node-app:v1
+sudo docker run -d --name remote-app -p 8080:3000 ahmadostah/devops-node-app:v1
+sudo docker ps
+curl http://localhost:8080
+sudo usermod -aG docker "$USER"
+```
 
-What happened:
+### What happened:
 
-____________________
+I connected to my Ubuntu VM through SSH, installed Docker, pulled my private image from Docker Hub, and successfully deployed and tested the application.
 
-What I learned:
+### What I learned:
 
-____________________
+A Docker registry allows developers and servers to share images. A server can download and run an existing image without rebuilding it or manually transferring the source code.
 
-Problem I faced:
+### Problem I faced:
 
-____________________
+I received a permission-denied error when running Docker commands and a pull error because I used an incorrect image reference.
 
-How I fixed it:
+### How I fixed it:
 
-____________________
+I corrected the image reference, added my user to the Docker group, and reconnected through SSH. I then verified that Docker commands worked without sudo.
+
 
 ## Mission 7 - Volumes
 

@@ -9,8 +9,8 @@ Keep passwords, tokens, and private keys out of this report.
 
 ## Mission 1 - First Container
 
-Commands used:
-
+### Commands used:
+```bash
 docker images
 docker run -d --name web-server -p 8080:80 nginx:alpine
 docker ps
@@ -18,27 +18,27 @@ docker logs web-server
 docker logs -f web-server
 docker inspect web-server
 docker exec -it web-server sh__________________
-
-What happened:
+```
+### What happened:
 
 I successfully started an Nginx container and accessed its welcome page at localhost:8080.____________________
 
-What I learned:
+#### What I learned:
 
 Port mapping connects host port 8080 to container port 80. Containers share the host's Linux kernel, unlike virtual machines, which have their own kernel.____________________
 
-Problem I faced:
+### Problem I faced:
 
 The Nginx logs showed a 404 error for favicon.ico.____________________
 
-How I fixed it:
+### How I fixed it:
 
 _I inspected the logs and confirmed that the main page was working correctly. No configuration change was needed___________________
 
 ## Mission 2 - Build Your Own Image
 
-Commands used:
-
+### Commands used:
+``` bash
 docker build -t devops-node-app:v1 .
 docker images
 docker image history devops-node-app:v1
@@ -49,12 +49,12 @@ docker stop node-app
 docker build -t devops-node-app:v2 .
 docker run -d --name node-app-v2 -p 8080:3000 devops-node-app:v2
 docker logs node-app-v2____________________
-
-What happened:
+```
+### What happened:
 
 I created a Dockerfile for the Node.js application, built the first image and successfully ran it. After modifying message.txt, I built a second image and created a new container. The updated message appeared in the browser.____________________
 
-What I learned:
+### What I learned:
 
 - How to write a Dockerfile and build a Docker image.
 - The difference between RUN and CMD.
@@ -62,18 +62,18 @@ What I learned:
 - How to use image tags to manage application versions.
 - Changing a source file on the host does not automatically update an existing image or container.____________________
 
-Problem I faced:
+### Problem I faced:
 
 I initially used incorrect Dockerfile instructions and reversed the host and container ports in the Docker run command.____________________
 
-How I fixed it:
+### How I fixed it:
 
 I corrected the Dockerfile syntax, installed the dependencies using npm ci, and used the correct port mapping, 8080:3000. I rebuilt the image and created a new container to apply the updated message.____________________
 
 ## Mission 3 - Broken Port
 
-Commands used:
-
+### Commands used:
+``` bash
 docker ps
 
 docker logs broken-app
@@ -83,12 +83,12 @@ docker stop broken-app
 docker rm broken-app
 
 docker run -d --name broken-app -p 8080:3000 devops-node-app:v2____________________
-
-What happened:
+```
+### What happened:
 
 The container was running, but the website was inaccessible because of incorrect port mapping.____________________
 
-What I learned:
+### What I learned:
 
 A running container does not necessarily mean the application is accessible.
 
@@ -99,18 +99,18 @@ Port mapping follows the HOST_PORT:CONTAINER_PORT format.
 Changing port mapping requires recreating the container, not rebuilding the image.____________________
 
 
-Problem I faced:
+### Problem I faced:
 
 Docker was forwarding traffic to port 5000 inside the container, while the Node.js application was listening on port 3000.___________________
 
-How I fixed it:
+### How I fixed it:
 
 I stopped and removed the broken container, then created a new container with the correct port mapping, 8080:3000. The application became accessible through localhost:8080.____________________
 
 ## Mission 4 - Environment Variables
 
 Commands used:
-
+```bash
 docker run -d --name env-app -p 8082:3000 -e APP_MESSAGE="Hello from the Docker assignment" devops-node-app:v1
 
 docker stop env-app
@@ -120,52 +120,52 @@ docker rm env-app
 docker run -d -e APP_MESSAGE="Hello from Ahmad" --name env-app -p 8082:3000 devops-node-app:v1
 
 docker exec env-app printenv APP_MESSAGE____________________
-
-What happened:
+```
+### What happened:
 
 I ran the same Docker image with different environment variable values without rebuilding it.____________________
 
-What I learned:
+### What I learned:
 
 
 
 _Environment variables allow me to configure an application at runtime. Different containers can use the same image with different configurations.___________________
 
-Problem I faced:
+### Problem I faced:
 
 _I initially forgot to include the -e option and tried to check the environment variable outside the container.___________________
 
-How I fixed it:
+### How I fixed it:
 
 I initially forgot to include the -e option and tried to check the environment variable outside the container.
 
-How I fixed it:
+### How I fixed it:
 
 I recreated the container using the -e option and verified the environment variable inside the container using docker exec and printenv.____________________
 
 ## Mission 5 - Docker Hub
 
 **Commands used:**
-
+```bash
 - `docker login`
 - `docker tag devops-node-app:v1 ahmadostah/devops-node-app:v1`
 - `docker images`
 - `docker push ahmadostah/devops-node-app:v1`
-
-**What happened:**
+```
+### What happened:
 
 I created a private Docker Hub repository, tagged my local image, and successfully pushed it to the registry.
 
-**What I learned:**
+### What I learned:
 
 - The difference between a registry, repository, and tag.
 - How to publish a Docker image to Docker Hub.
 - Tagging an image creates another reference without duplicating its layers.
 
-**Problem I faced:**
+### Problem I faced:
 The push failed because I entered an incorrect Docker Hub username.
 
-**How I fixed it:**
+### How I fixed it:
 
 I corrected the image tag with the proper username and successfully pushed the image.
 
@@ -203,27 +203,36 @@ I received a permission-denied error when running Docker commands and a pull err
 I corrected the image reference, added my user to the Docker group, and reconnected through SSH. I then verified that Docker commands worked without sudo.
 
 
-## Mission 7 - Volumes
+## Mission 7 - The Volume Disaster
 
-Commands used:
+### Commands used:
 
-____________________
+```bash
+docker run -d --name mongo-lab mongo:7
+docker exec mongo-lab mongosh --quiet --eval 'db.getSiblingDB("devops").messages.insertOne({text:"keep-me"})'
+docker exec mongo-lab mongosh --quiet --eval 'db.getSiblingDB("devops").messages.find().toArray()'
+docker rm -fv mongo-lab
+docker volume create mongo-data
+docker volume ls
+docker run -d --name mongo-lab -v mongo-data:/data/db mongo:7
+docker inspect mongo-lab
+```
 
-What happened:
+### What happened:
 
-____________________
+The database record disappeared after removing and recreating the container with anonymous storage. After attaching a named volume, the original record survived container removal and recreation.
 
-What I learned:
+### What I learned:
 
-____________________
+Containers and volumes have separate lifecycles. Deleting a container does not delete its named volume. Reattaching the same volume allows a replacement container to access existing data.
 
-Problem I faced:
+### Problem I faced:
 
-____________________
+Database records were lost when the original container and its anonymous volumes were removed.
 
-How I fixed it:
+### How I fixed it:
 
-____________________
+I created a named volume called `mongo-data` and mounted it at `/data/db`. I verified that the original record survived after recreating the container.
 
 ## Mission 8 - Docker Networking
 

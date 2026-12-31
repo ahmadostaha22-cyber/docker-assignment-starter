@@ -234,27 +234,34 @@ Database records were lost when the original container and its anonymous volumes
 
 I created a named volume called `mongo-data` and mounted it at `/data/db`. I verified that the original record survived after recreating the container.
 
-## Mission 8 - Docker Networking
+## Mission 8 - Who Is localhost?
 
-Commands used:
+### Commands used:
 
-____________________
+```bash
+docker compose up --build -d
+docker compose ps
+docker compose logs app
+curl -i http://localhost:8081
+docker compose up -d
+docker compose logs --tail 20 app
+```
 
-What happened:
+### What happened:
 
-____________________
+Both containers were running, but the application failed to connect to PostgreSQL.
 
-What I learned:
+### What I learned:
 
-____________________
+Inside a container, localhost refers to that container itself. Containers on the same Docker network can communicate using service names. Using a service name is better than hard-coding an IP address because container IP addresses may change.
 
-Problem I faced:
+### Problem I faced:
 
-____________________
+The application attempted to connect to PostgreSQL using `localhost:5432`.
 
-How I fixed it:
+### How I fixed it:
 
-____________________
+I changed `DB_HOST` from `localhost` to `postgres` in `compose.yaml` and recreated the application container. The application successfully connected to PostgreSQL.
 
 ## Mission 9 - Docker Compose
 

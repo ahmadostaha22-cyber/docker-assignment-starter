@@ -263,27 +263,38 @@ The application attempted to connect to PostgreSQL using `localhost:5432`.
 
 I changed `DB_HOST` from `localhost` to `postgres` in `compose.yaml` and recreated the application container. The application successfully connected to PostgreSQL.
 
-## Mission 9 - Docker Compose
+### Mission 9 - Compose the Stack
 
-Commands used:
+### Commands used:
 
-____________________
+```bash
+cp .env.example .env
+git check-ignore -v .env
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+docker compose logs --tail 20
+docker volume ls
+docker compose down
+docker compose up -d
+docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT * FROM persistence_test;"'
+```
 
-What happened:
+### What happened:
 
-____________________
+I created a Docker Compose stack containing PostgreSQL and pgAdmin. I connected pgAdmin to PostgreSQL, inserted a test record, and verified that the record survived removing and recreating the stack.
 
-What I learned:
+### What I learned:
 
-____________________
+Docker Compose manages multiple services, networks, environment variables, ports, and volumes in one configuration file. Named volumes preserve database data independently of the container lifecycle. Services can communicate using their names through Docker's internal network.
 
-Problem I faced:
+### Problem I faced:
 
-____________________
+I encountered YAML syntax and indentation errors, an authentication error, and missing pgAdmin connection settings after recreating the stack.
 
-How I fixed it:
+### How I fixed it:
 
-____________________
+I corrected the YAML structure and authentication settings. I verified that PostgreSQL data remained in the named volume and registered the server again in pgAdmin.
 
 ## Bonus Mission
 
